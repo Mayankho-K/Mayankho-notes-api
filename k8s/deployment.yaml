@@ -18,7 +18,7 @@ spec:
           type: RuntimeDefault
       containers:
         - name: app
-          image: ghcr.io/mayankho-k/mayankho-notes-api:211219996770e6c587a9c44f6ef4a2b07560c84c
+          image: ghcr.io/mayankho-k/mayankho-notes-api:430225eba6f2896d55fb09e25075be36fbf4124b
           ports:
             - name: http
               containerPort: 8080
