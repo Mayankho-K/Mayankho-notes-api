@@ -1,10 +1,10 @@
 variable "image" {
   # BLANK 3 - one plain sentence: what is this value? (M6 checks every variable has one)
-  description = "____"
+  description = "Full GHCR image name tagged with the source commit SHA"
   type        = string
   # BLANK 4 - your M3 image, tagged with a FULL commit SHA that is in your package.
   # Lowercase owner and repository. Never :latest.
-  default = "ghcr.io/<you>/<your-project>:____"
+  default = "ghcr.io/mayankho-k/mayankho-notes-api:2510e9f03fd1d1b52c17c21a36d6d6eaf6f595a0"
 }
 
 variable "internal_port" {

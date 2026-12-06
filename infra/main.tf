@@ -16,7 +16,7 @@ resource "docker_container" "app" {
   name = "inf345-app"
   # BLANK 5 - a REFERENCE to the image resource's ID (resource type . name . attribute).
   # This one line tells Terraform: the image first, then the container.
-  image   = ____
+  image   = docker_image.app.image_id
   restart = var.restart_policy
   env     = ["PORT=${var.internal_port}"]
 
@@ -32,12 +32,12 @@ resource "docker_container" "app" {
 
   ports {
     # BLANK 6 - the port the app listens on INSIDE the container (look at the env line)
-    internal = ____
+    internal = var.internal_port
     external = var.host_port
   }
 
   networks_advanced {
     # BLANK 7 - a REFERENCE to the network resource's name
-    name = ____
+    name = docker_network.app.name
   }
 }

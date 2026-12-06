@@ -4,9 +4,9 @@ terraform {
   required_providers {
     docker = {
       # BLANK 1 - who publishes the Docker provider? namespace/name, as on the registry
-      source = "____"
+      source = "kreuzwerker/docker"
       # BLANK 2 - a constraint that accepts new 4.x releases and never 5.0
-      version = "____"
+      version = "~> 4.0"
     }
   }
 }
