@@ -4,8 +4,8 @@
 # projects/<your-github-username>.yml, and that the repository in it is
 # yours and public - because on Sunday night a machine clones it.
 #
-# Change: PRs that do not touch projects/ are not registration PRs, so the
-# "exactly one file" rule is skipped for them.
+# Change: PRs that do not touch projects/ are not registration PRs, so both
+# the "exactly one file" rule and the validation are skipped for them.
 
 name: Check project registration
 
@@ -30,6 +30,7 @@ jobs:
           persist-credentials: false
 
       - name: Check that only one file in projects/ was added or changed
+        id: scope
         if: github.event_name == 'pull_request'
         env:
           BASE_REF: ${{ github.base_ref }}
@@ -39,8 +40,10 @@ jobs:
           echo "$changed" | sed 's/^/  /'
           if ! echo "$changed" | grep -q '^projects/'; then
             echo "No projects/ changes - not a registration PR, skipping."
+            echo "registration=false" >> "$GITHUB_OUTPUT"
             exit 0
           fi
+          echo "registration=true" >> "$GITHUB_OUTPUT"
           outside=$(echo "$changed" | grep -v '^projects/' || true)
           if [ -n "$outside" ]; then
             echo "::error::This pull request changes files outside projects/. Add exactly one file: projects/<your-github-username>.yml"
@@ -56,6 +59,7 @@ jobs:
       # command with ${{ }}. Anything a user controls must not be interpolated
       # into a shell line - the Week 1 rule, still true.
       - name: Validate the registration
+        if: github.event_name != 'pull_request' || steps.scope.outputs.registration == 'true'
         env:
           PR_AUTHOR: ${{ github.event.pull_request.user.login }}
           EVENT: ${{ github.event_name }}
