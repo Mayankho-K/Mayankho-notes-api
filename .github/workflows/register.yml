@@ -3,6 +3,9 @@
 # Runs on your pull request. It checks that you added exactly one file,
 # projects/<your-github-username>.yml, and that the repository in it is
 # yours and public - because on Sunday night a machine clones it.
+#
+# Change: PRs that do not touch projects/ are not registration PRs, so the
+# "exactly one file" rule is skipped for them.
 
 name: Check project registration
 
@@ -34,6 +37,10 @@ jobs:
           changed=$(git diff --name-only "origin/$BASE_REF"...HEAD)
           echo "Files changed in this pull request:"
           echo "$changed" | sed 's/^/  /'
+          if ! echo "$changed" | grep -q '^projects/'; then
+            echo "No projects/ changes - not a registration PR, skipping."
+            exit 0
+          fi
           outside=$(echo "$changed" | grep -v '^projects/' || true)
           if [ -n "$outside" ]; then
             echo "::error::This pull request changes files outside projects/. Add exactly one file: projects/<your-github-username>.yml"
